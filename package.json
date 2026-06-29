@@ -1,0 +1,50 @@
+{
+  "name": "@our-team/frontend-collab-kit",
+  "version": "1.0.0",
+  "description": "Frontend Standardization Harness Package",
+  "main": "index.js",
+  "files": [
+    "configs",
+    "cli",
+    "scripts"
+  ],
+  "bin": {
+    "frontend-collab-gen": "cli/index.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "node scripts/setup-husky.js"
+  },
+  "keywords": [
+    "eslint",
+    "prettier",
+    "stylelint",
+    "commitlint",
+    "husky",
+    "harness",
+    "standardization"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "plop": "^3.1.2"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": "^17.0.0 || ^18.0.0",
+    "@commitlint/config-conventional": "^17.0.0 || ^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "eslint-config-prettier": "^8.0.0 || ^9.0.0",
+    "eslint-plugin-jsx-a11y": "^6.0.0",
+    "eslint-plugin-react": "^7.0.0",
+    "eslint-plugin-react-hooks": "^4.0.0",
+    "husky": "^8.0.0",
+    "lint-staged": "^13.0.0 || ^14.0.0",
+    "prettier": "^3.0.0",
+    "stylelint": "^15.0.0",
+    "stylelint-config-standard": "^34.0.0",
+    "stylelint-config-tailwindcss": "^0.0.7"
+  }
+}
