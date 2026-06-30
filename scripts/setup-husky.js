@@ -53,7 +53,7 @@ try {
 
     if (!pkg.commitlint) {
       pkg.commitlint = {
-        extends: ['@our-team/frontend-harness/configs/commitlint.js']
+        extends: ['@dayainow/frontend-agent-orchestrator-kit/configs/commitlint.js']
       };
       updated = true;
     }

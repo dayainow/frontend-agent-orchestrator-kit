@@ -1,0 +1,40 @@
+name: UI Component Quality
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/components/**'
+      - 'frontend-agent.config.*'
+      - '.storybook/**'
+  workflow_dispatch:
+
+jobs:
+  ui-component:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run UI component quality gate
+        run: npx frontend-agent run ui-component
+
+      - name: Upload UI component report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-agent-ui-component-report
+          path: .frontend-agent

@@ -1,0 +1,38 @@
+name: API Contract Sync
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * 1-5'
+
+jobs:
+  api-sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run API contract sync
+        run: npx frontend-agent run api-sync
+
+      - name: Upload API sync report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-agent-api-sync-report
+          path: .frontend-agent

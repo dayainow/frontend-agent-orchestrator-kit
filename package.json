@@ -1,18 +1,21 @@
 {
-  "name": "@our-team/frontend-collab-kit",
+  "name": "@dayainow/frontend-agent-orchestrator-kit",
   "version": "1.0.0",
   "description": "Frontend Standardization Harness Package",
   "main": "index.js",
   "files": [
     "configs",
     "cli",
-    "scripts"
+    "scripts",
+    "agent",
+    "templates"
   ],
   "bin": {
-    "frontend-collab-gen": "cli/index.js"
+    "frontend-collab-gen": "cli/index.js",
+    "frontend-agent": "cli/agent.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node cli/agent.js --help",
     "postinstall": "node scripts/setup-husky.js"
   },
   "keywords": [
